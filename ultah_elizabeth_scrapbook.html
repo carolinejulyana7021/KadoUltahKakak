@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 28th Birthday Ka Liza! 🌿✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: 'Quicksand', sans-serif; overflow: hidden; background: #222; }
+        
+        /* ANIMASI BACKGROUND ALAM & DAUN JATUH */
+        .bg-hutan { background: linear-gradient(135deg, #2b583f, #4a7c59, #2b583f); }
+        .bg-pantai { background: linear-gradient(135deg, #1b9ce5, #87ceeb, #1b9ce5); }
+        .bg-senja { background: linear-gradient(135deg, #e07a5f, #f2cc8f, #e07a5f); }
+        .bg-bunga { background: linear-gradient(135deg, #d4a373, #faedcb, #d4a373); }
+        .bg-malam { background: linear-gradient(135deg, #14213d, #000000, #14213d); }
+        
+        .slide { 
+            position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; 
+            display: none; flex-direction: column; justify-content: center; align-items: center; 
+            text-align: center; background-size: 200% 200%; animation: gradientMove 10s ease infinite;
+            padding: 20px; z-index: 10; overflow: hidden;
+        }
+        .active { display: flex; }
+        
+        @keyframes gradientMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        
+        /* ORNAMEN ALAM RINGAN TAPI RAME */
+        .nature-decor { position: absolute; font-size: 45px; opacity: 0.8; z-index: -1; pointer-events: none; filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2)); }
+        
+        .falling-leaf {
+            position: absolute; font-size: 28px; top: -10%; z-index: 0;
+            animation: fall linear infinite; pointer-events: none; opacity: 0.7;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg) translateX(0); }
+            100% { transform: translateY(110vh) rotate(360deg) translateX(80px); }
+        }
+        
+        /* KARTU KONTEN */
+        .card { background: rgba(253, 245, 230, 0.95); padding: 35px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.4); border: 4px dashed #6b4c3a; width: 100%; max-width: 480px; z-index: 5; position: relative; }
+        h1, h2 { font-family: 'Dancing Script', cursive; color: #5c3a21; margin-bottom: 15px; font-size: 32px; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+        p { color: #4a3e2e; font-size: 16px; font-weight: bold; line-height: 1.6; margin-bottom: 25px; }
+        
+        /* TOMBOL */
+        .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .btn { padding: 14px; border: 3px solid #6b4c3a; border-radius: 12px; background: #fff8eb; color: #5c3a21; font-weight: bold; cursor: pointer; transition: 0.2s; font-family: 'Quicksand'; font-size: 15px; box-shadow: 3px 3px 0px #6b4c3a; }
+        .btn:hover { background: #8b5a2b; color: #fff; transform: translateY(-3px); box-shadow: 5px 5px 0px #3a221d; }
+        
+        /* TOMBOL JAIL */
+        #btn-siap { position: relative; transition: 0.1s ease-in-out; background: #93e08f; color: #000; }
+        
+        /* FOTO / POLAROID */
+        .polaroid { background: white; padding: 12px 12px 35px 12px; box-shadow: 4px 6px 15px rgba(0,0,0,0.25); transform: rotate(-3deg); margin: 0 auto 25px auto; width: 200px; border: 1px solid #e0d8c8; }
+        .polaroid img { width: 100%; height: 180px; object-fit: cover; border: 1px solid #ddd; }
+        
+        /* GRID GALERI 6 FOTO */
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 25px; }
+        .gallery-grid .polaroid { width: 100%; padding: 6px 6px 20px 6px; margin: 0; transform: rotate(0); }
+        .gallery-grid .polaroid img { height: 95px; }
+        
+        /* PESAWAT ANIMASI */
+        .pesawat-container { position: relative; width: 100%; height: 120px; overflow: hidden; margin-top: 15px; border-radius: 10px; background: linear-gradient(#87ceeb, #e0f6ff); border: 2px solid #5c3a21; }
+        #pesawat { font-size: 65px; position: absolute; left: -90px; top: 15px; transition: 3.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .terbang { transform: translateX(130vw) translateY(-60px); }
+        
+        /* KUE & LILIN */
+        .cake { width: 160px; height: 85px; background: #ffb6c1; border: 3px solid #5c3a21; border-radius: 15px 15px 0 0; margin: 35px auto 0 auto; position: relative; box-shadow: inset 0 -15px rgba(0,0,0,0.1); }
+        .cake::after { content: "28"; font-size: 35px; font-weight: bold; color: #fff; line-height: 85px; text-shadow: 2px 2px 0px #5c3a21; }
+        .flame { width: 18px; height: 30px; background: radial-gradient(#fff, #fcd116, #ff4500); border-radius: 50% 50% 20% 20%; position: absolute; top: -40px; left: 50%; transform: translateX(-50%); box-shadow: 0 0 25px #ff8c00; animation: flicker 0.1s infinite alternate; }
+        @keyframes flicker { from { transform: translateX(-50%) scale(1) skewX(-2deg); } to { transform: translateX(-50%) scale(1.15) skewX(2deg); } }
+        .padam { display: none; }
+        
+        #confetti { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 100; }
+    </style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- PENTING: Jangan pakai "C:\Users\...", tulis nama filenya saja langsung -->
+<audio id="snd-salah" src="salah.mp3"></audio>
+<audio id="snd-tepuk" src="tepuk.mp3"></audio>
+<!-- Jika lagumu formatnya .mpeg, ganti src menjadi "lagu.mpeg" -->
+<audio id="lagu" src="lagu.mpeg" loop></audio>
+
+<!-- ORNAMEN ALAM GLOBAL (Background Particle) -->
+<div id="leaf-container"></div>
+
+<!-- SLIDE 1: KUIS 1 (HUTAN) -->
+<div id="slide-0" class="slide bg-hutan active">
+    <!-- Dekorasi super rame -->
+    <div class="nature-decor" style="top: 10%; left: 5%;">☁️🌤️</div>
+    <div class="nature-decor" style="bottom: 5%; left: 5%;">🌳🌲🪵</div>
+    <div class="nature-decor" style="bottom: 10%; right: 5%;">🦌🦊🪨</div>
+    <div class="nature-decor" style="top: 30%; right: 10%;">🦉</div>
+    <div class="nature-decor" style="bottom: 2%; left: 40%;">🍄🌿</div>
+    
+    <div class="card">
+        <h2>Eits, Mau Buka Kado? Enak Aja! 🛑🤨</h2>
+        <p>Jawab kuis ini dulu kalau emang beneran pinter! Jika f(x) = 4x³ - 5x² + 2x, berapakah nilai turunan kedua f''(2)? Jangan pake kalkulator ya! 😤</p>
+        <div class="btn-grid">
+            <button class="btn" onclick="wrong()">A. 12</button>
+            <button class="btn" onclick="wrong()">B. 24</button>
+            <button class="btn" onclick="correct(1)">C. 38</button>
+            <button class="btn" onclick="wrong()">D. 48</button>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 2: KUIS 2 (PANTAI) -->
+<div id="slide-1" class="slide bg-pantai">
+    <!-- Dekorasi super rame -->
+    <div class="nature-decor" style="top: 5%; left: 15%;">☁️☁️🦅</div>
+    <div class="nature-decor" style="bottom: 5%; left: 10%;">🌴🥥🐢</div>
+    <div class="nature-decor" style="bottom: 10%; right: 10%;">🦀🐚🪨</div>
+    <div class="nature-decor" style="top: 20%; right: 5%;">☀️</div>
+    <div class="nature-decor" style="bottom: 15%; left: 45%;">🐬🐟</div>
+
+    <div class="card">
+        <h2>Halah, Paling Tadi Hoki! 🙄🌊</h2>
+        <p>Jangan seneng dulu, buktiin vocab bahasamu bagus! Apa sinonim dari kata "Ephemeral"? Kalo salah malu-maluin sih 🤪</p>
+        <div class="btn-grid">
+            <button class="btn" onclick="wrong()">A. Permanent</button>
+            <button class="btn" onclick="correct(2)">B. Short-lived</button>
+            <button class="btn" onclick="wrong()">C. Powerful</button>
+            <button class="btn" onclick="wrong()">D. Luminous</button>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 3: KUIS 3 (SENJA) -->
+<div id="slide-2" class="slide bg-senja">
+    <!-- Dekorasi super rame -->
+    <div class="nature-decor" style="bottom: 5%; left: 5%;">⛺🌲🪵</div>
+    <div class="nature-decor" style="top: 15%; left: 15%;">☁️🦇</div>
+    <div class="nature-decor" style="top: 10%; right: 20%;">🦅🦅</div>
+    <div class="nature-decor" style="bottom: 5%; right: 10%;">🌾🪨🐿️</div>
+    
+    <div class="card">
+        <h2>Satu Langkah Lagi Kalo Berani! 😤🏔️</h2>
+        <p>Katanya cita-cita mau ke Jerman? Masa gatau bentuk Präteritum dari kata kerja "denken" (berpikir)? Jawab yang bener! 😌🥨</p>
+        <div class="btn-grid">
+            <button class="btn" onclick="wrong()">A. Denkte</button>
+            <button class="btn" onclick="wrong()">B. Gedankt</button>
+            <button class="btn" onclick="correct(3, true)">C. Dachte</button>
+            <button class="btn" onclick="wrong()">D. Dächte</button>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 4: UDAH SIAP BELUM (JAIL BUTTON) -->
+<div id="slide-3" class="slide bg-bunga">
+    <!-- Dekorasi super rame -->
+    <div class="nature-decor" style="bottom: 5%; left: 5%;">🌻🌷🌺</div>
+    <div class="nature-decor" style="top: 15%; left: 10%;">☁️🌤️</div>
+    <div class="nature-decor" style="bottom: 10%; right: 5%;">🦋🌸🌼</div>
+    <div class="nature-decor" style="top: 25%; right: 15%;">🐝🐞</div>
+    <div class="nature-decor" style="bottom: 5%; left: 45%;">🐌🌿</div>
+
+    <div class="card">
+        <h2>Udah Siap Belum? 👀🎁</h2>
+        <p>Akhirnya lolos juga tesnya... Sekarang masuk ke kado utamanya nih, udah siap beneran belum? 🥺✨</p>
+        <div class="btn-grid">
+            <button id="btn-siap" class="btn">Siap! 💖</button>
+            <button class="btn" onclick="alert('Gaboleh nolak, harus pilih SIAP! 😡')">Belum 🙅‍♀️</button>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 5: WISH 1 (TEAR-JERKER) -->
+<div id="slide-4" class="slide bg-hutan">
+    <div class="nature-decor" style="bottom: 5%; left: 10%;">🌳🌲</div>
+    <div class="nature-decor" style="top: 10%; right: 10%;">☁️🦉</div>
+    
+    <div class="card">
+        <h2>From: Musuh Terbesarmu 🥺🥊</h2>
+        <!-- Ganti src ke nama file aslinya -->
+        <div class="polaroid"><img src="muka.jpeg" onerror="this.src='https://picsum.photos/200'"></div>
+        <p style="text-align: justify; font-size: 15px;">Mungkin kita lebih sering berantem, adu mulut, atau saling usil tiap hari. Tapi ya namanya juga saudara. Makasih ya, Kak, udah jadi kakak yang baik dengan caramu sendiri. Semoga kita tetap akur walaupun kita tidak menyukai satu sama lain. ❤🧸</p>
+        <button class="btn" style="width:100%" onclick="next(5)">Lanjut Bacanya 👉</button>
+    </div>
+</div>
+
+<!-- SLIDE 6: WISH 2 (TEAR-JERKER) -->
+<div id="slide-5" class="slide bg-senja">
+    <div class="nature-decor" style="bottom: 5%; left: 5%;">⛺🌲🌾</div>
+    <div class="nature-decor" style="top: 10%; right: 10%;">🦇☁️</div>
+
+    <div class="card">
+        <h2>Teruntuk Kak Liza 😭💖</h2>
+        <!-- Ganti src ke nama file aslinya -->
+        <div class="polaroid"><img src="kakak.jpeg" onerror="this.src='https://picsum.photos/201'"></div>
+        <p style="text-align: justify; font-size: 15px;">Selamat bertambah usia, Kak. Semoga 28 jadi awal dari banyak pencapaian baru. Tuhan Yesus selalu memberkati setiap langkah kakak. Happy birthday! 🤍🎉🇩🇪✨</p>
+        <button class="btn" style="width:100%" onclick="next(6)">Lanjut 👉</button>
+    </div>
+</div>
+
+<!-- SLIDE 7: WISH 3 (TEAR-JERKER) -->
+<div id="slide-6" class="slide bg-bunga">
+    <div class="nature-decor" style="bottom: 5%; left: 10%;">🌸🌼🦋</div>
+    <div class="nature-decor" style="top: 15%; right: 10%;">☀️🐝</div>
+
+    <div class="card">
+        <h2>Harapan Terbaik 🥺✨</h2>
+        <p style="text-align: justify; font-size: 16px;">Happy 28th Birthday, Kak! 🥳🎂
+
+28 tahun, semoga bukan cuma bertambah umur, tapi juga bertambah bahagia, kuat, dan makin dekat sama semua mimpi yang lagi dikejar. Semoga setiap langkah kakak selalu dipermudah, rezekinya makin luas, kesehatannya selalu dijaga, dan orang-orang baik terus mengelilingi kakak, dan jangan lupa andalkan Tuhan Yesus selalu.</p>
+        <button class="btn" style="width:100%" onclick="next(7)">Lanjut 👉</button>
+    </div>
+</div>
+
+<!-- SLIDE 8: PESAWAT KE JERMAN -->
+<div id="slide-7" class="slide bg-pantai">
+    <div class="nature-decor" style="top: 10%; left: 5%;">☁️☁️</div>
+    <div class="nature-decor" style="top: 15%; right: 15%;">☀️☁️</div>
+
+    <div class="card">
+        <h2>Mimpi yang Terwujud ✈️🇩🇪</h2>
+        <p id="teks-jerman" style="text-align: justify;">Semoga kakak ku sukses, dapat pekerjaan yang diinginkan dan dikelilingi orang baik di Jerman, enggak dijual organ nya bisa jaga sikap. Semoga segera terwujud yaa kak. Terbang setinggi mungkin ya, aku bakal selalu dukung Kakak dari Tambun! ❤🧸</p>
+        <div class="pesawat-container"><div id="pesawat">🛫</div></div>
+        <button id="btn-terbang" class="btn" style="width:100%" onclick="terbangkanPesawat()">Ayo Terbang Kak! ☁️</button>
+        <button id="btn-next-pesawat" class="btn" style="width:100%; display:none; margin-top:10px;" onclick="next(8)">Lanjut 👉</button>
+    </div>
+</div>
+
+<!-- SLIDE 9: KUE ULANG TAHUN & SENSOR MIC -->
+<div id="slide-8" class="slide bg-malam">
+    <div class="nature-decor" style="top: 10%; left: 10%;">✨🌕✨</div>
+    <div class="nature-decor" style="top: 15%; right: 15%;">🌟🦉</div>
+    <div class="nature-decor" style="bottom: 10%; right: 5%;">🌲🌲</div>
+
+    <div class="card">
+        <h2 style="color: #c98835;">Selamat Ulang Tahun Ka Liza! 🎂🎈🎉</h2>
+        <div class="cake"><div class="flame" id="api"></div></div>
+        <p id="teks-kue" style="margin-top:25px; font-size: 15px;">Klik tombol di bawah, izinkan mic di browsermu, dekatkan wajah, lalu TIUP LILINNYA yang kencang! 🌬️</p>
+        <button id="btn-mic" class="btn" style="width:100%" onclick="startMic()">Mulai Tiup Lilin! 🎙️</button>
+        <button id="btn-next-kue" class="btn" style="width:100%; display:none;" onclick="next(9)">Buka Album Kenangan 📸</button>
+    </div>
+</div>
+
+<!-- SLIDE 10: GALERI FOTO -->
+<div id="slide-9" class="slide bg-hutan">
+    <div class="nature-decor" style="bottom: 5%; left: 5%;">🌿🍄🪨</div>
+    <div class="nature-decor" style="top: 10%; right: 5%;">☁️🦋</div>
+
+    <div class="card" style="max-width: 500px;">
+        <h2>Kenangan Kita 📸❤🧸</h2>
+        <div class="gallery-grid">
+            <div class="polaroid"><img src="foto1.jpeg" onerror="this.src='https://picsum.photos/id/10/100'"></div>
+            <div class="polaroid"><img src="foto2.jpeg" onerror="this.src='https://picsum.photos/id/20/100'"></div>
+            <div class="polaroid"><img src="foto3.jpeg" onerror="this.src='https://picsum.photos/id/30/100'"></div>
+            <div class="polaroid"><img src="foto4.jpeg" onerror="this.src='https://picsum.photos/id/40/100'"></div>
+            <div class="polaroid"><img src="foto5.jpeg" onerror="this.src='https://picsum.photos/id/50/100'"></div>
+            <div class="polaroid"><img src="foto6.jpeg" onerror="this.src='https://picsum.photos/id/60/100'"></div>
+        </div>
+        <button class="btn" style="width:100%" onclick="location.reload()">Ulangi Kenangannya 🔄</button>
+    </div>
+</div>
+
+<script>
+    // GENERATE PARTIKEL ALAM 
+    const leafContainer = document.getElementById('leaf-container');
+    const particlesAlam = ['🍃', '🍂', '🍁', '✨', '☁️', '🍄', '🦋', '🐝', '🦅'];
+    for(let i=0; i<25; i++) {
+        let leaf = document.createElement('div');
+        leaf.className = 'falling-leaf';
+        leaf.innerText = particlesAlam[Math.floor(Math.random() * particlesAlam.length)];
+        leaf.style.left = Math.random() * 100 + 'vw';
+        leaf.style.animationDuration = (Math.random() * 8 + 6) + 's';
+        leaf.style.animationDelay = Math.random() * 5 + 's';
+        leaf.style.fontSize = (Math.random() * 15 + 15) + 'px';
+        leafContainer.appendChild(leaf);
+    }
+
+    // FUNGSI NAVIGASI
+    function next(idx) {
+        document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+        document.getElementById('slide-' + idx).classList.add('active');
+    }
+
+    // FUNGSI KUIS
+    function wrong() {
+        document.getElementById('snd-salah').currentTime = 0;
+        document.getElementById('snd-salah').play();
+        alert("Ini yang katanya pinter dan beasiswa 100 itu 🧐😦, cih 🤨😏");
+    }
+
+    function correct(nextIdx, isLastQuiz = false) {
+        document.getElementById('snd-tepuk').currentTime = 0;
+        document.getElementById('snd-tepuk').play();
+        if(isLastQuiz) { 
+            fireConfetti(); 
+        }
+        next(nextIdx);
+    }
+
+    // TOMBOL JAIL LOGIC 
+    let lompat = 0;
+    const btnSiap = document.getElementById('btn-siap');
+    
+    btnSiap.addEventListener('mouseover', kabur);
+    btnSiap.addEventListener('touchstart', kabur);
+
+    function kabur(e) {
+        if(lompat < 6) {
+            if(e.type === 'touchstart') e.preventDefault();
+            btnSiap.style.transform = `translate(${Math.random()*240 - 120}px, ${Math.random()*180 - 90}px)`;
+            lompat++;
+        }
+    }
+
+    btnSiap.onclick = () => {
+        document.getElementById('lagu').volume = 0.6;
+        document.getElementById('lagu').play().catch(err => console.log("Lagu diblokir browser, pastikan interaksi berhasil."));
+        next(4);
+    };
+
+    // ANIMASI PESAWAT
+    function terbangkanPesawat() {
+        document.getElementById('btn-terbang').style.display = 'none';
+        document.getElementById('pesawat').classList.add('terbang');
+        setTimeout(() => { document.getElementById('btn-next-pesawat').style.display = 'block'; }, 2200);
+    }
+
+    // SENSOR MIC (TIUP LILIN)
+    async function startMic() {
+        const btnMic = document.getElementById('btn-mic');
+        const teksKue = document.getElementById('teks-kue');
+        btnMic.style.display = 'none';
+        teksKue.innerText = "Mendengarkan suara tiupan... Tiup yang kencang sekarang! 🌬️🎂";
+
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const analyser = audioCtx.createAnalyser();
+            const microphone = audioCtx.createMediaStreamSource(stream);
+            
+            analyser.fftSize = 256;
+            microphone.connect(analyser);
+            
+            const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+            function checkVolume() {
+                analyser.getByteFrequencyData(dataArray);
+                let sum = 0;
+                for(let i = 0; i < dataArray.length; i++) { sum += dataArray[i]; }
+                let average = sum / dataArray.length;
+
+                if (average > 45) {
+                    document.getElementById('api').classList.add('padam');
+                    teksKue.innerHTML = "✨ YAYY LILIN BERHASIL PADAM! MAKE A WISH KAK LIZA! 😭💖✨";
+                    document.getElementById('btn-next-kue').style.display = 'block';
+                    document.getElementById('snd-tepuk').currentTime = 0;
+                    document.getElementById('snd-tepuk').play();
+                    fireConfetti();
+                    stream.getTracks().forEach(track => track.stop()); 
+                } else {
+                    requestAnimationFrame(checkVolume); 
+                }
+            }
+            checkVolume();
+        } catch(err) {
+            teksKue.innerText = "Yahh izin mic ditolak. Klik aja tombol Lanjut di bawah 😭";
+            document.getElementById('btn-next-kue').style.display = 'block';
+        }
+    }
+
+    // CONFETTI LOGIC 
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    let confettiParticles = [], confettiActive = false; // VARIABEL DIPERBAIKI
+
+    function fireConfetti() {
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        confettiActive = true; confettiParticles = [];
+        for (let i = 0; i < 150; i++) {
+            confettiParticles.push({
+                x: Math.random() * canvas.width, y: Math.random() * canvas.height - canvas.height,
+                r: Math.random() * 6 + 4, d: Math.random() * canvas.height,
+                color: `hsl(${Math.random() * 360}, 90%, 65%)`,
+                tilt: Math.random() * 10 - 5, tiltAngleIncremental: Math.random() * 0.05 + 0.02, tiltAngle: 0
+            });
+        }
+        requestAnimationFrame(drawConfetti);
+        setTimeout(() => { confettiActive = false; }, 4000); 
+    }
+
+    function drawConfetti() {
+        if (!confettiActive && confettiParticles.length === 0) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = 0;
+        confettiParticles.forEach((p, idx) => {
+            if(p.y < canvas.height) active++;
+            p.tiltAngle += p.tiltAngleIncremental;
+            p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+            p.x += Math.sin(p.tiltAngle);
+            p.tilt = Math.sin(p.tiltAngle - idx / 3) * 12;
+
+            ctx.beginPath(); ctx.lineWidth = p.r; ctx.strokeStyle = p.color;
+            ctx.moveTo(p.x + p.tilt + p.r / 2, p.y); ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+            ctx.stroke();
+
+            if (p.y > canvas.height && confettiActive) {
+                confettiParticles[idx] = p; p.x = Math.random() * canvas.width; p.y = -20;
+            }
+        });
+        if(active > 0 || confettiActive) requestAnimationFrame(drawConfetti);
+    }
+</script>
+</body>
+</html>
